@@ -1,15 +1,24 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, Manrope, JetBrains_Mono, Jost, Roboto_Mono, Space_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Starfield from "./components/Starfield";
+import { OG_IMAGE, SITE_NAME, SITE_URL } from "./seo";
 
-const display = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-display" });
-const sans = Manrope({ subsets: ["latin"], variable: "--font-sans" });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
+// Fonts are served from app/fonts (the same Google Fonts files, latin subset) so the build doesn't need to reach
+// Google Fonts. Vercel builds were failing on "Failed to fetch font file" (2026-11-03 onward).
+const display = localFont({
+  src: [
+    { path: "./fonts/instrument-serif-regular.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/instrument-serif-italic.woff2", weight: "400", style: "italic" },
+  ],
+  variable: "--font-display",
+});
+const sans = localFont({ src: "./fonts/manrope.woff2", weight: "200 800", variable: "--font-sans" });
+const mono = localFont({ src: "./fonts/jetbrains-mono.woff2", weight: "100 800", variable: "--font-mono" });
 // The app's own three typefaces, used only inside the demos so they read like the app (theme.ts: Jost, Roboto Mono, Space Grotesk).
-const appSans = Jost({ subsets: ["latin"], weight: ["300", "400", "500", "700"], variable: "--font-app-sans" });
-const appMono = Roboto_Mono({ subsets: ["latin"], weight: ["400", "500", "700"], variable: "--font-app-mono" });
-const appNum = Space_Grotesk({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-app-num" });
+const appSans = localFont({ src: "./fonts/jost.woff2", weight: "100 900", variable: "--font-app-sans" });
+const appMono = localFont({ src: "./fonts/roboto-mono.woff2", weight: "100 700", variable: "--font-app-mono" });
+const appNum = localFont({ src: "./fonts/space-grotesk.woff2", weight: "300 700", variable: "--font-app-num" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://directivefitness.com"),
@@ -20,14 +29,15 @@ export const metadata: Metadata = {
     title: "Directive: Mission Control for your body",
     description: "The scale says you gained 2.8 pounds. Your body says you didn't.",
     type: "website",
-    siteName: "Directive",
-    images: [{ url: "/brand/banner.jpg", width: 1250, height: 378 }],
+    siteName: SITE_NAME,
+    locale: "en_US",
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "Directive: Mission Control for your body",
     description: "The scale says you gained 2.8 pounds. Your body says you didn't.",
-    images: ["/brand/banner.jpg"],
+    images: [OG_IMAGE.url],
   },
   icons: {
     icon: [
@@ -38,6 +48,30 @@ export const metadata: Metadata = {
     apple: "/brand/apple-touch-icon.png",
   },
   manifest: "/manifest.json",
+};
+
+// Tells search engines who publishes the site (structured data, schema.org). Public contact details only.
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: SITE_NAME,
+      legalName: "Directive LLC",
+      url: SITE_URL,
+      logo: `${SITE_URL}/brand/icon-512.png`,
+      email: "support@directivefitness.com",
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      inLanguage: "en-US",
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+  ],
 };
 
 export const viewport: Viewport = {
@@ -51,6 +85,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" data-scroll-behavior="smooth" className={`${display.variable} ${sans.variable} ${mono.variable} ${appSans.variable} ${appMono.variable} ${appNum.variable}`}>
       <body className="min-h-screen text-white antialiased">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
         <Starfield />
         {children}
       </body>
