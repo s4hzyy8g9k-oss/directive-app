@@ -10,11 +10,13 @@ import CrewActions from "./CrewActions";
 // Otherwise this page shows the code. COPY CODE & GET DIRECTIVE copies it, then opens /download, which sends
 // iPhone to the App Store and Android to Google Play (Ray's choice A). Nothing is looked up on the server.
 
-// Crew codes: letters and digits, any case. Loose on purpose until the app's exact format is confirmed.
-const CODE_RE = /^[A-Z0-9]{4,12}$/;
+// Crew codes: exactly 6 characters from 2-9 and A-Z without I, L, O (app rule, confirmed 2026-12-06). The app shows
+// them as K9X-42M; links carry the raw form. Accept any case and a hyphen, then copy and link the raw 6 characters.
+const CODE_RE = /^[2-9A-HJKMNP-Z]{6}$/;
+const raw = (c: string) => decodeURIComponent(c).toUpperCase().replace(/-/g, "");
 
 export async function generateMetadata({ params }: { params: Promise<{ code: string }> }): Promise<Metadata> {
-  const code = (await params).code.toUpperCase();
+  const code = raw((await params).code);
   return {
     title: "Join my Flight Crew | Directive",
     description: "You're invited to a Flight Crew on Directive.",
@@ -25,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ code: str
 }
 
 export default async function CrewInvitePage({ params }: { params: Promise<{ code: string }> }) {
-  const code = (await params).code.toUpperCase();
+  const code = raw((await params).code);
   const valid = CODE_RE.test(code);
 
   return (

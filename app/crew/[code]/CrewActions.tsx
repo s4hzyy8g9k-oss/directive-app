@@ -31,7 +31,7 @@ export default function CrewActions({ code }: { code: string }) {
     <>
       <div className="flex flex-wrap items-center gap-4">
         <span className="font-mono text-[44px] font-semibold tracking-[0.18em] text-white sm:text-[52px]" aria-label={`Crew code ${code.split("").join(" ")}`}>
-          {code}
+          {`${code.slice(0, 3)}-${code.slice(3)}`}
         </span>
         <button type="button" onClick={copyOnly} className="rounded border border-gold/60 px-4 py-2 text-[12.5px] font-semibold tracking-[0.12em] text-gold hover:bg-gold/10">
           {copied ? "COPIED" : "COPY CODE"}
