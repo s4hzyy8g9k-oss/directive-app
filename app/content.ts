@@ -277,5 +277,8 @@ export const supportTopics = [
 // googlePlay uses the Android package name (assumed to match the iPhone bundle id; check against Play Console).
 export const stores = {
   appStore: "",
+  // The numeric App Store id (the digits after "id" in the App Store link). Turns on Apple's Smart App Banner on
+  // /crew pages; empty until the listing is public.
+  appStoreId: "",
   googlePlay: "https://play.google.com/store/apps/details?id=com.directivefitness.directive",
 };

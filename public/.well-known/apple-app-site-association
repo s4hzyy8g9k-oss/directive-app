@@ -1,7 +1,10 @@
 {
   "applinks": {
     "details": [
-      { "appIDs": ["Z8ZHCUUPU6.com.directivefitness.directive"], "components": [{ "/": "/r/*" }] }
+      {
+        "appIDs": ["Z8ZHCUUPU6.com.directivefitness.directive"],
+        "components": [{ "/": "/r/*" }, { "/": "/crew/*" }]
+      }
     ]
   }
 }
