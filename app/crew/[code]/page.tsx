@@ -56,8 +56,8 @@ export default async function CrewInvitePage({ params }: { params: Promise<{ cod
               open or download the app.
             </li>
             <li>
-              <strong className="font-semibold text-white/90">2.</strong> If you just installed Directive, sign in, then come back here, tap{" "}
-              <strong className="font-semibold text-white/90">Copy Code</strong>, and paste it in.
+              <strong className="font-semibold text-white/90">2.</strong> New to Directive? Sign in, then tap the invite link in your
+              message again to accept automatically (or tap <strong className="font-semibold text-white/90">Copy Code</strong> and paste it in).
             </li>
           </ol>
         </>
