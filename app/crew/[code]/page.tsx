@@ -7,8 +7,8 @@ import CrewActions from "./CrewActions";
 // Flight Crew invite link: directivefitness.com/crew/K7M9P2 (Ray's spec, 2026-12-06).
 // With Directive installed, the phone opens the app straight to Join (Universal Links: /crew/* in
 // public/.well-known/apple-app-site-association; Android: the app's intent filter plus assetlinks.json).
-// Otherwise this page shows the code. COPY CODE & GET DIRECTIVE copies it, then opens /download, which sends
-// iPhone to the App Store and Android to Google Play (Ray's choice A). Nothing is looked up on the server.
+// Otherwise this page shows the code with GO TO DIRECTIVE (copy, open the app, else the right store) and COPY CODE
+// (Ray's spec 2026-12-07). Nothing is looked up on the server.
 
 // Crew codes: exactly 6 characters from 2-9 and A-Z without I, L, O (app rule, confirmed 2026-12-06). The app shows
 // them as K9X-42M; links carry the raw form. Accept any case and a hyphen, then copy and link the raw 6 characters.
@@ -45,23 +45,21 @@ export default async function CrewInvitePage({ params }: { params: Promise<{ cod
             and hitting our targets together.
           </p>
 
-          <div className="mt-8 rounded border hairline px-5 py-6">
+          <div className="mt-8 rounded border hairline bg-[#0F172A] px-5 py-6">
             <p className="mb-3 text-[12px] font-semibold tracking-[0.2em] text-white/50">CREW CODE</p>
-            <CrewActions code={code} />
+            <CrewActions code={code} googlePlay={stores.googlePlay} />
           </div>
 
-          <div className="mt-8 space-y-3 text-[14.5px] leading-relaxed text-white/70">
-            <p>
-              <strong className="font-semibold text-white/90">Already have Directive?</strong> Tap OPEN IN DIRECTIVE to accept, or
-              go to <strong className="font-semibold text-white/90">Mission Control</strong> and tap{" "}
-              <strong className="font-semibold text-white/90">Flight Crew</strong> to enter the code there.
-            </p>
-            <p>
-              <strong className="font-semibold text-white/90">New to Directive?</strong> Tap COPY CODE &amp; GET DIRECTIVE, sign in,
-              and paste the code in the welcome pop up (or go to <strong className="font-semibold text-white/90">Mission Control</strong>{" "}
-              and tap <strong className="font-semibold text-white/90">Flight Crew</strong> to enter it there).
-            </p>
-          </div>
+          <ol className="mt-8 space-y-3 text-[14.5px] leading-relaxed text-white/70">
+            <li>
+              <strong className="font-semibold text-white/90">1.</strong> Tap <strong className="font-semibold text-white/90">Go to Directive</strong> to
+              open or download the app.
+            </li>
+            <li>
+              <strong className="font-semibold text-white/90">2.</strong> New to Directive? Sign in, then tap the invite link in your
+              message again to accept automatically (or tap <strong className="font-semibold text-white/90">Copy Code</strong> and paste it in).
+            </li>
+          </ol>
         </>
       ) : (
         <DownloadContent />
