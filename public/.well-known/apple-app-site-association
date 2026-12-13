@@ -3,7 +3,7 @@
     "details": [
       {
         "appIDs": ["Z8ZHCUUPU6.com.directivefitness.directive"],
-        "components": [{ "/": "/r/*" }, { "/": "/crew/*" }]
+        "components": [{ "/": "/r/*" }, { "/": "/crew/*" }, { "/": "/fuel/nfc" }, { "/": "/fuel/nfc/*" }]
       }
     ]
   }
