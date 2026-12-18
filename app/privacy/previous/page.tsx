@@ -8,8 +8,8 @@ import { LEGAL_EFFECTIVE, LEGAL_PREVIOUS } from "@/app/legal/documents";
 export const metadata: Metadata = {
   ...pageMetadata({
     path: "/privacy/previous",
-    title: "Privacy Policy (earlier version) | Directive",
-    description: "The version of this document that applies until the new one takes effect.",
+    title: "Privacy Policy (previous version) | Directive",
+    description: "The version of this document that applied until the current one took effect.",
   }),
   robots: { index: false },
 };
@@ -20,7 +20,7 @@ export default function PreviousPrivacyPage() {
   return (
     <LegalDocument
       doc={doc}
-      notice={{ text: `This version applies until ${LEGAL_EFFECTIVE}.`, linkText: "Read the version that takes effect then", href: "/privacy" }}
+      notice={{ text: `This version applied until ${LEGAL_EFFECTIVE}.`, linkText: "Read the current version", href: "/privacy" }}
     />
   );
 }

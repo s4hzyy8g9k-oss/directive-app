@@ -10,9 +10,9 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function PrivacyPage() {
-  // While a change is pending, this page shows the new version and links to the one still in force.
+  // Shows the version in force and links to the one it replaced.
   const notice = LEGAL_PREVIOUS.privacy
-    ? { text: `This version takes effect on ${LEGAL_EFFECTIVE}. Until then, the earlier version applies.`, linkText: "Read the earlier version", href: "/privacy/previous" }
+    ? { text: `In effect since ${LEGAL_EFFECTIVE}.`, linkText: "Read the previous version", href: "/privacy/previous" }
     : undefined;
   return <LegalDocument doc={LEGAL.privacy} notice={notice} />;
 }
