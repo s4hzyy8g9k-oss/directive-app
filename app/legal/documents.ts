@@ -70,7 +70,7 @@ export const LEGAL: Record<"terms" | "privacy" | "health", LegalDoc> = {
     "k": "p",
     "s": [
      {
-      "t": "You need an account to use the App. You can create one with Apple, with Google on Android, or with your email address."
+      "t": "You can create an account with Apple, with Google on Android, or with your email address. An account is optional: you need one only for features that use it, such as sharing recipes, meals and foods, and Flight Crew."
      }
     ]
    },
@@ -225,7 +225,7 @@ export const LEGAL: Record<"terms" | "privacy" | "health", LegalDoc> = {
     "k": "p",
     "s": [
      {
-      "t": "You need an account to use the App, so that your subscription and the features you share follow you; it holds who you are, not your health information. Everything you enter is stored on your own device. We do not hold a copy, and the App does not send it to us, except a research summary or a beta copy of your data that you choose to share, as described below."
+      "t": "If you create an account, it holds who you are, not your health information, so that your subscription and the features you share follow you. Everything you enter is stored on your own device. We do not hold a copy, and the App does not send it to us, except a research summary or a beta copy of your data that you choose to share, as described below."
      }
     ]
    },
@@ -931,7 +931,7 @@ export const LEGAL: Record<"terms" | "privacy" | "health", LegalDoc> = {
      ],
      [
       {
-       "t": "You sign in once with an account. Your account holds who you are, not your health information: your food log, weigh-ins and other health records stay on your phone, and our server receives App data only when you choose a feature that sends it (sections 5C and 5D, sharing a recipe, Flight Crew, and feedback)."
+       "t": "Signing in with an account is optional; you need one only for features such as sharing and Flight Crew. An account holds who you are, not your health information: your food log, weigh-ins and other health records stay on your phone, and our server receives App data only when you choose a feature that sends it (sections 5C and 5D, sharing a recipe, Flight Crew, and feedback)."
       }
      ],
      [
@@ -970,7 +970,7 @@ export const LEGAL: Record<"terms" | "privacy" | "health", LegalDoc> = {
     "k": "p",
     "s": [
      {
-      "t": "To use the App you sign in once, with Apple, with Google (on Android), or with a one-time code we email to you. Our server keeps your account: a random account ID, your email address (Apple may give us a private relay address instead), how you signed in, and when. It does not hold your health information, foods, weights or logs, which stay on your phone. If you choose Apple or Google, that company confirms who you are under its own privacy policy and shares your email address with us. The same login can be used for our other apps, and each app's information is kept separate. Signing out leaves your information on your phone. Deleting your account in the App's Settings deletes your account and what our server holds for Directive. If you signed in with Apple, deleting your account also tells Apple to end Directive's access to your Apple ID. You can also ask for deletion without the App at https://directivefitness.com/delete-account."
+      "t": "You can sign in with Apple, with Google (on Android), or with a one-time code we email to you. Signing in is optional: you need an account only for features that use it, such as sharing recipes, meals and foods, and Flight Crew. Our server keeps your account: a random account ID, your email address (Apple may give us a private relay address instead), how you signed in, and when. It does not hold your health information, foods, weights or logs, which stay on your phone. If you choose Apple or Google, that company confirms who you are under its own privacy policy and shares your email address with us. The same login can be used for our other apps, and each app's information is kept separate. Signing out leaves your information on your phone. Deleting your account in the App's Settings deletes your account and what our server holds for Directive. If you signed in with Apple, deleting your account also tells Apple to end Directive's access to your Apple ID. You can also ask for deletion without the App at https://directivefitness.com/delete-account."
      }
     ]
    },
