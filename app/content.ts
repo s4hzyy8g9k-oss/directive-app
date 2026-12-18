@@ -116,8 +116,9 @@ export const pillars = {
     },
     {
       title: "Built for adults, not for streaks",
-      // Reworded 2026-10-12 (owner): the app has no late-evening badge and no standby mode. It sends no reminders at all.
-      body: "No guilt, no streaks, no mid-day nags asking if you drank water. Directive sends no reminders at all. Miss a day, or take a week off, and nothing scolds you. Log in again with your updated weight and it picks up from where you left off.",
+      // Reworded 2026-10-12 (owner): no late-evening badge, no standby mode. 2026-11-25: the app now has two opt-in reminders
+      // (Sunday weekly briefing ready, weigh-in), both off by default and sent from the phone itself.
+      body: "No guilt, no streaks, no mid-day nags asking if you drank water. Two optional reminders, your Sunday weekly briefing and a weigh-in, stay off unless you turn them on. Miss a day, or take a week off, and nothing scolds you. Log in again with your updated weight and it picks up from where you left off.",
     },
     {
       title: "Bring your numbers to your appointment",
@@ -270,3 +271,15 @@ export const supportTopics = [
   "Subscriptions",
   "Other",
 ] as const;
+
+// App store links. Every download link on the site, and in videos and posts, should point to /download, which sends
+// iPhone and iPad visitors to the App Store and Android visitors to Google Play, and shows both buttons on a computer.
+// appStore stays empty until the App Store listing is public; until then iPhone visitors see the /download page.
+// googlePlay uses the Android package name (assumed to match the iPhone bundle id; check against Play Console).
+export const stores = {
+  appStore: "",
+  // The numeric App Store id (the digits after "id" in the App Store link). Turns on Apple's Smart App Banner on
+  // /crew pages; empty until the listing is public.
+  appStoreId: "",
+  googlePlay: "https://play.google.com/store/apps/details?id=com.directivefitness.directive",
+};
