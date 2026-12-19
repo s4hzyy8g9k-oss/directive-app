@@ -288,7 +288,8 @@ export const stores = {
 // Plans and pricing table (Ray, 2026-12-19). Prices and tier rules copied from the app (directive-mobile-app,
 // claude/build-210 at build 235): utils/PaywallCopy.ts (plan names, prices), utils/TierPolicy.ts (feature gates),
 // utils/EventAllowance.ts (Free: 1 event a month), utils/Cookbook.ts + PaywallCopy FREE_LIMITS_LINE (Free: 1 cookbook,
-// 5 active saved recipes), utils/MissionHistory.ts (previous missions). Keep this in step with those files.
+// 5 active saved recipes), utils/MissionHistory.ts (previous missions).
+// NFC tags: all plans, iPhone only (Ray's build 229 choices, 2026-12-13). Flight Crew's plan is not recorded, so it is left off. Keep this in step with those files.
 // A cell is true (included), false (not included) or a short line of text.
 export type PlanCell = boolean | string;
 
@@ -307,6 +308,7 @@ export const plans = {
       rows: [
         { label: "Cut, Bulk and Recomp missions", cells: [true, true, true] as PlanCell[] },
         { label: "Food logging by search, barcode, voice and portions", cells: [true, true, true] as PlanCell[] },
+        { label: "NFC tag logging (iPhone)", cells: [true, true, true] as PlanCell[] },
         { label: "Trend weight with likely water weight filtered out", cells: [true, true, true] as PlanCell[] },
         { label: "Daily calorie target with protein and fat floors", cells: [true, true, true] as PlanCell[] },
       ],
