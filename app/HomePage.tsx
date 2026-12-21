@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Nav from "./components/Nav";
+import LaunchBanner from "./components/LaunchBanner";
 import Hero from "./components/Hero";
 import Traps from "./components/Traps";
 import TelemetryEngine from "./components/TelemetryEngine";
@@ -20,6 +21,7 @@ export default function HomePage() {
   return (
     <>
       <div className="relative z-10">
+        <LaunchBanner />
         <Nav onApply={apply} />
         <main>
           <Hero onApply={apply} />

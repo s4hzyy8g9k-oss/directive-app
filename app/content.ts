@@ -24,6 +24,25 @@ export const hero = {
   sampleNote: "Illustration with sample data.",
 };
 
+// New Year's Day launch announcement (Ray, 2026-12-21). Shown at the top of the home page and on /download.
+// The date check runs in the visitor's own time zone: "before" until the end of Dec 31, "today" on Jan 1,
+// and the banner hides itself from Jan 2. Wording stays true if the stores go live a day or two early.
+export const launch = {
+  date: "2027-01-01",
+  before: {
+    kicker: "Save the date",
+    headline: "Directive launches on New Year's Day.",
+    body: "Join us on January 1, 2027 as we celebrate the launch of Directive on iPhone and Android.",
+  },
+  today: {
+    kicker: "Happy New Year",
+    headline: "Today we celebrate the launch of Directive.",
+    body: "At Directive, we do the math. You decide.",
+  },
+  cta: "Get Directive",
+  href: "/download",
+};
+
 // Captions for the hero animation, in order. Each plays as one step.
 export const demoSteps = [
   {
