@@ -36,7 +36,7 @@ export const launch = {
   before: {
     kicker: "Save the date",
     headline: "Directive launches on New Year's Day.",
-    body: "Join us on January 1, 2027 as we celebrate the launch of Directive on iPhone and Android.",
+    body: "Join us on January 1, 2027 as we celebrate the launch.",
   },
   today: {
     kicker: "Happy New Year",
@@ -223,7 +223,7 @@ export const stations = {
 
 export const finalCta = {
   heading: "Stop steering by the scale.",
-  body: "Directive launches on New Year's Day for iPhone and Android.",
+  body: "Directive launches on New Year's Day.",
   cta: "Get Directive",
 };
 

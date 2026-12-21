@@ -31,20 +31,19 @@ export default function LaunchBanner({ compact = false }: { compact?: boolean })
     );
   }
 
+  // One line at every width: phones show the headline and button, wider screens add the kicker, then the body.
   return (
     <aside aria-label="Launch announcement" className="relative border-b border-gold/20 bg-navy/80">
-      <div className="mx-auto flex max-w-6xl flex-col items-center gap-3 px-5 py-3.5 text-center sm:flex-row sm:justify-center sm:gap-5 sm:px-8 sm:text-left">
-        <div className="flex flex-col items-center gap-1 sm:flex-row sm:items-baseline sm:gap-3">
-          <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-gold">
-            <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-gold shadow-[0_0_10px_#C5A059]" />
-            {copy.kicker}
-          </span>
-          <span className="text-[14.5px] font-semibold text-white">{copy.headline}</span>
-          <span className="text-[13.5px] text-white/65">{copy.body}</span>
-        </div>
+      <div className="mx-auto flex max-w-6xl items-center justify-center gap-3 whitespace-nowrap px-4 py-2 sm:gap-4 sm:px-8">
+        <span className="hidden items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.2em] text-gold sm:inline-flex">
+          <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-gold shadow-[0_0_10px_#C5A059]" />
+          {copy.kicker}
+        </span>
+        <span className="text-[12.5px] font-semibold text-white">{copy.headline}</span>
+        <span className="hidden text-[12.5px] text-white/65 lg:inline">{copy.body}</span>
         <a
           href={launch.href}
-          className="shrink-0 rounded-full border border-gold/50 px-4 py-1.5 text-[12.5px] font-semibold text-gold transition-colors hover:bg-gold hover:text-obsidian"
+          className="shrink-0 rounded-full border border-gold/50 px-3 py-1 text-[11.5px] font-semibold text-gold transition-colors hover:bg-gold hover:text-obsidian"
         >
           {launch.cta}
         </a>
