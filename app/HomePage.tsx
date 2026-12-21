@@ -7,6 +7,7 @@ import Pillars from "./components/Pillars";
 import Shields from "./components/Shields";
 import Stations from "./components/Stations";
 import EcosystemBridge from "./components/EcosystemBridge";
+import Plans from "./components/Plans";
 import FinalCta from "./components/FinalCta";
 import Footer from "./components/Footer";
 
@@ -24,6 +25,7 @@ export default function HomePage() {
           <Shields />
           <Stations />
           <EcosystemBridge />
+          <Plans />
           <FinalCta />
         </main>
         <Footer />

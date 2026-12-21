@@ -13,6 +13,7 @@ export const nav = {
     { href: "#how-it-works", label: "How it works" },
     { href: "#physiology", label: "Physiology" },
     { href: "#stations", label: "The app" },
+    { href: "#plans", label: "Plans" },
   ],
   cta: "Get Directive",
   ctaShort: "Get Directive",
@@ -309,4 +310,71 @@ export const stores = {
   // /crew pages; empty until the listing is public.
   appStoreId: "",
   googlePlay: "",
+};
+
+// Plans and pricing table (Ray, 2026-12-19). Prices and tier rules copied from the app (directive-mobile-app,
+// claude/build-210 at build 235): utils/PaywallCopy.ts (plan names, prices), utils/TierPolicy.ts (feature gates),
+// utils/EventAllowance.ts (Free: 1 event a month), utils/Cookbook.ts + PaywallCopy FREE_LIMITS_LINE (Free: 1 cookbook,
+// 5 active saved recipes), utils/MissionHistory.ts (previous missions).
+// NFC tags: all plans, iPhone only (Ray's build 229 choices, 2026-12-13). Flight Crew's plan is not recorded, so it is left off. Keep this in step with those files.
+// A cell is true (included), false (not included) or a short line of text.
+export type PlanCell = boolean | string;
+
+export const plans = {
+  eyebrow: "PLANS AND PRICING",
+  heading: "Choose your plan.",
+  intro: "Every plan runs the same engine on your phone. Paid plans add more frequent updates and more tools.",
+  columns: [
+    { id: "free", name: "Directive Free", price: "$0", period: "", sub: "Free to use", featured: false },
+    { id: "cruise", name: "Directive Cruise", price: "$2.99", period: "a month", sub: "Monthly plan", featured: false },
+    { id: "pro", name: "Directive Pro", price: "$7.99", period: "a month", sub: "or $49.99 a year, about $4.17 a month", featured: true, badge: "SAVE 48% YEARLY", phoneSub: "or $49.99 a year" },
+  ],
+  groups: [
+    {
+      name: "The core",
+      rows: [
+        { label: "Cut, Bulk and Recomp missions", cells: [true, true, true] as PlanCell[] },
+        { label: "Food logging by search, barcode, voice and portions", cells: [true, true, true] as PlanCell[] },
+        { label: "NFC tag logging (iPhone)", cells: [true, true, true] as PlanCell[] },
+        { label: "Trend weight with likely water weight filtered out", cells: [true, true, true] as PlanCell[] },
+        { label: "Daily calorie target with protein and fat floors", cells: [true, true, true] as PlanCell[] },
+      ],
+    },
+    {
+      name: "Adaptive updates",
+      rows: [
+        {
+          label: "Calorie target updates from your learned burn",
+          cells: ["Monthly", "Weekly on Recomp and Cruise Control, monthly on Cut and Bulk", "Weekly on every mission"] as PlanCell[],
+        },
+        { label: "Velocity (pace) changes", cells: ["1 every 30 days", "1 every 30 days", "Unlimited"] as PlanCell[] },
+      ],
+    },
+    {
+      name: "Planning tools",
+      rows: [
+        { label: "Event Allowance", cells: ["1 event a month", "No monthly limit", "No monthly limit"] as PlanCell[] },
+        { label: "Cruise Control (maintenance pause)", cells: ["1 or 2 weeks, once a month", "Any length", "Any length"] as PlanCell[] },
+        { label: "Eating Out restaurant adjustment", cells: [false, true, true] as PlanCell[] },
+        { label: "Net Active Burn from workouts (METs)", cells: [false, true, true] as PlanCell[] },
+        { label: "Targeted Refeed", cells: [false, false, true] as PlanCell[] },
+        { label: "Afterburner Protocol", cells: [false, false, true] as PlanCell[] },
+      ],
+    },
+    {
+      name: "Recipes and records",
+      rows: [
+        { label: "PDF cookbooks and saved recipes", cells: ["1 cookbook, 5 active recipes", "Unlimited", "Unlimited"] as PlanCell[] },
+        { label: "PDF reports for your doctor, trainer or nutritionist", cells: [false, true, true] as PlanCell[] },
+        { label: "CSV export of your history", cells: [false, true, true] as PlanCell[] },
+        { label: "Previous missions", cells: [false, true, true] as PlanCell[] },
+      ],
+    },
+  ],
+  notes: [
+    "Prices in US dollars. Your app store shows the price in your currency before you confirm.",
+    "New subscribers may be offered a free trial in the App Store or Google Play. The store shows its terms before you confirm.",
+    "Subscriptions renew automatically until you cancel in your device's subscription settings, at least 24 hours before the renewal date.",
+    "Every plan allows up to 3 events in any two weeks.",
+  ],
 };
