@@ -3,12 +3,12 @@
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import DecouplingDemo from "./DecouplingDemo";
-import { hero } from "@/app/content";
+import { hero, getAppHref } from "@/app/content";
 
 const SIDE_FADE = "linear-gradient(to right, transparent 0%, black 9%, black 91%, transparent 100%)";
 const BOTTOM_FADE = "linear-gradient(to bottom, black 0%, black 72%, transparent 100%)";
 
-export default function Hero({ onApply }: { onApply: () => void }) {
+export default function Hero() {
   const reduce = useReducedMotion();
   const rise = (delay: number) =>
     reduce
@@ -60,12 +60,12 @@ export default function Hero({ onApply }: { onApply: () => void }) {
           </motion.p>
 
           <motion.div {...rise(0.4)} className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <button
-              onClick={onApply}
+            <a
+              href={getAppHref}
               className="w-full rounded-full bg-gold px-7 py-3.5 text-[14.5px] font-semibold text-obsidian shadow-[0_10px_40px_-10px_rgba(197, 160, 89,0.7)] transition-transform hover:scale-[1.02] active:scale-[0.98] sm:w-auto"
             >
               {hero.primaryCta}
-            </button>
+            </a>
             <a
               href="#stations"
               className="w-full rounded-full border hairline bg-white/[0.03] px-7 py-3.5 text-[14.5px] text-white/80 transition-colors hover:border-champagne/40 hover:text-white sm:w-auto"

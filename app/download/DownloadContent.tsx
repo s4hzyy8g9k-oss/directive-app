@@ -1,5 +1,6 @@
 import Image from "next/image";
 import StoreButtons from "@/app/components/StoreButtons";
+import LaunchBanner from "@/app/components/LaunchBanner";
 
 // The body of /download, also shown by /r/<CODE> when the code isn't valid.
 export default function DownloadContent() {
@@ -9,6 +10,7 @@ export default function DownloadContent() {
       <p className="mt-3 max-w-[56ch] text-[14.5px] leading-relaxed text-white/70">
         Directive Fitness, by Directive LLC, for iPhone and Android.
       </p>
+      <LaunchBanner compact />
       <div className="mt-8">
         <StoreButtons />
       </div>
