@@ -4,22 +4,26 @@
 // layout and animation read from this file and won't need edits.
 // ─────────────────────────────────────────────────────────────
 
+// Every "Get Directive" button goes to /download (Ray, 2026-12-21: replaces "Apply for Charter access").
+export const getAppHref = "/download";
+
 export const nav = {
-  status: "Charter intake open",
+  status: "Launching New Year's Day",
   links: [
     { href: "#how-it-works", label: "How it works" },
     { href: "#physiology", label: "Physiology" },
     { href: "#stations", label: "The app" },
   ],
-  cta: "Apply for Charter access",
+  cta: "Get Directive",
+  ctaShort: "Get Directive",
 };
 
 export const hero = {
-  kicker: "2026 Charter intake",
+  kicker: "Launching New Year's Day",
   headline: "Most diets don't fail on willpower. They fail on bad math.",
   subhead:
     "Three measurement errors can quietly undo months of good work. Directive separates water weight from your real trend, counts only the calories a workout burns beyond your resting metabolic rate, and lets you log a meal in seconds.",
-  primaryCta: "Apply for Charter access",
+  primaryCta: "Get Directive",
   secondaryCta: "See the app",
   sampleNote: "Illustration with sample data.",
 };
@@ -40,7 +44,7 @@ export const launch = {
     body: "At Directive, we do the math. You decide.",
   },
   cta: "Get Directive",
-  href: "/download",
+  href: getAppHref,
 };
 
 // Captions for the hero animation, in order. Each plays as one step.
@@ -219,8 +223,8 @@ export const stations = {
 
 export const finalCta = {
   heading: "Stop steering by the scale.",
-  body: "Charter members get early access and a direct line to the team shaping Directive.",
-  cta: "Apply for Charter access",
+  body: "Directive launches on New Year's Day for iPhone and Android.",
+  cta: "Get Directive",
 };
 
 export const modal = {
@@ -294,11 +298,15 @@ export const supportTopics = [
 // App store links. Every download link on the site, and in videos and posts, should point to /download, which sends
 // iPhone and iPad visitors to the App Store and Android visitors to Google Play, and shows both buttons on a computer.
 // appStore stays empty until the App Store listing is public; until then iPhone visitors see the /download page.
-// googlePlay uses the Android package name (assumed to match the iPhone bundle id; check against Play Console).
+// A store link stays empty until that store's page is public (pre-order, pre-registration or release). While a link
+// is empty, /download shows that store as "COMING JANUARY 1" instead of sending people to a page that isn't there.
+// Google Play address, for when its page is public: https://play.google.com/store/apps/details?id=com.directivefitness.directive
+export const storeComingLabel = "COMING JANUARY 1";
+
 export const stores = {
   appStore: "",
   // The numeric App Store id (the digits after "id" in the App Store link). Turns on Apple's Smart App Banner on
   // /crew pages; empty until the listing is public.
   appStoreId: "",
-  googlePlay: "https://play.google.com/store/apps/details?id=com.directivefitness.directive",
+  googlePlay: "",
 };
