@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { nav } from "@/app/content";
+import { nav, getAppHref } from "@/app/content";
 
-export default function Nav({ onApply }: { onApply: () => void }) {
+export default function Nav() {
   const [open, setOpen] = useState(false);
 
   return (
@@ -35,13 +35,13 @@ export default function Nav({ onApply }: { onApply: () => void }) {
         </nav>
 
         <div className="flex items-center gap-2">
-          <button
-            onClick={onApply}
+          <a
+            href={getAppHref}
             className="rounded-full bg-gold px-4 py-2 text-[12.5px] font-semibold text-obsidian transition-transform hover:scale-[1.03] active:scale-[0.97] sm:px-5"
           >
-            <span className="sm:hidden">Apply</span>
+            <span className="sm:hidden">{nav.ctaShort}</span>
             <span className="hidden sm:inline">{nav.cta}</span>
-          </button>
+          </a>
           <button
             aria-label="Menu"
             aria-expanded={open}
